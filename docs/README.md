@@ -13,19 +13,19 @@ The utilities here do not depend on an LCD display.  Instead they use the built 
 Ultimatly this project is to test software and hardare ideas for a multi-tasking operating system running on virtual memory hardware.
 
 
-### Mega2560_Blink
+### Mega2560_Blink.ino
 
 This is the demo sketch packaged with the Arduino IDE.  It simple tests the development environment, and basic operation of the Mega2560.  It blinks the built in LED.
 
 
-### 6502_Mega2560-RetroShield
+### 6502_Mega2560-RetroShield.ino
 
-`6502_Mega2560-RetroShield` is a simple emulation for an attached RetroShield 6502.  There are 4 `C` header files to configure 4 relevant memory segments of the 6502:
+**6502_Mega2560-RetroShield.ino** is a simple emulation for an attached RetroShield 6502.  There are 4 **C** header files to configure the 4 relevant memory segments of a 6502:
 
 | Segment | Start | End | File |
 | :-: | :-: | :-: | :-- |
 | Zero Page | 0x0000 | 0x00FF | _ZP.h |
-| Stack | 0x0100 | 0x01FF | _STACK.c |
+| Stack | 0x0100 | 0x01FF | _STACK.h |
 | RAM | 0x0200 | 0x02FF | RAM.h |
 | ROM | 0xFFF0 | 0xFFFF | ROM.h |
 
@@ -37,7 +37,7 @@ Testing is accomplished by executing a simple loop program consiting of a single
 
 0x4C, 0x00, 0x02, // 0200  4C 00 02     HERE          JMP HERE
 ```
-*RAM.h with simple JMP loop.*
+##### *RAM.h with simple JMP loop.*
 
 
 RST vector wired to start execution to 0x0200 at power-up.  
@@ -47,7 +47,7 @@ RST vector wired to start execution to 0x0200 at power-up.
 0x00, 0x02,    // RST vector
 0x00, 0x00,    // IRQ vector
 ```
-*ROM.h with vectors used upon power-up.*
+##### *ROM.h with vectors used upon power-up.*
 
 
 Notes about the emulation (taken from the oscilloscope screen capture below):
@@ -61,7 +61,7 @@ Notes about the emulation (taken from the oscilloscope screen capture below):
 
 <img src="_assets/images/Monitor CLK and SYNC.bmp">
 
-*Monitoring the CLK0 (CH1) and SYNC (CH2) signals while executing test program.*
+##### *Monitoring the CLK0 (CH1) and SYNC (CH2) signals while executing test program.*
 
 
 #### Theory of Operation
@@ -69,8 +69,10 @@ Notes about the emulation (taken from the oscilloscope screen capture below):
 <img src="_assets/images/W65C02 Clock Cycle.png">
 
 
-### Mega2560_TimerInterrupts
+### Mega2560_TimerInterrupts.ino
 
+
+<br/>
 
 ---
 
@@ -80,21 +82,25 @@ Notes about the emulation (taken from the oscilloscope screen capture below):
 The `RetroShield Carrier` securely holds an Arduino Mega 2560, with a RetroShield 6502, and a 630 tie-point solderless breadboard.
 
 <img src="_assets/images/RetroShield Carrier.png">
+
 <br/>
+
 <img src="_assets/images/RetroShield 6502.jpg">
 
+
+<br/>
 
 ---
 
 # FNIRSI 2C53P
 
-The FNIRSI 2C53P is used to monitor and validate RetroShield 6502 experiments.
+The FNIRSI 2C53P is used to monitor and validate RetroShield 6502 experiments.  (This is not an endorsement, it's just what I use.)
 
 <img src="_assets/images/FNIRSI 2C43P.png">
 
 <br/>
 
-Key Specifications
+Key Specifications:
 
 * Oscilloscope. Features 2 channels with a 50MHz analog bandwidth, 250MSa/s real-time sampling rate, 8-bit vertical resolution, and ±400V maximum measurement voltage
 * Multimeter. Offers a 4.5-digit (19,999-count) True RMS meter supporting AC/DC voltage, AC/DC current, resistance, capacitance, diode, continuity, and temperature measurements
