@@ -2,11 +2,11 @@
 
 # RetroShield 6502
 
-#### Utilities the RetroShield 6502 by [*8-Bit Force*](https://8bitforce.com/)
+#### Utilities for validating the RetroShield 6502 by [*8-Bit Force*](https://8bitforce.com/)
 
 ---
 
-[*8-Bit Force*](https://8bitforce.com/) produces carrier boards for various 8-bit microprocessors.  The microprocessor of choice mounts on the corresponding RetroShield and the RetroShield plugs into a bank of GPIO pins on an Arduino Mega 2560 board (or a Teensy board.)  The Arduino emulates all memory, I/O, and control signals needed by the MPU/CPU. For the 6502, [*8-Bit Force*](https://8bitforce.com/) also provides sketches to emulation an Apple I, Commodore 64, and KIM 1 and uses a *LCD Display/Keypad Shield* to interact with the emulations. 
+[*8-Bit Force*](https://8bitforce.com/) produces carrier boards for various 8-bit microprocessors.  The microprocessor of choice mounts on the corresponding RetroShield and the RetroShield plugs into a bank of GPIO pins on an Arduino Mega 2560 board (or a Teensy board.)  The Arduino emulates all memory, I/O, and control signals needed by the MPU/CPU. For the 6502, [*8-Bit Force*](https://8bitforce.com/) also provides sketches to emulation an Apple I, Commodore 64, and KIM 1 and uses a *LCD Display/Keypad Shield* to interact with the emulations.
 
 The utilities here do not depend on an LCD display.  Instead they use the built in LED of the Mega2560, and an oscilloscope to validate proper operation.
 
@@ -40,7 +40,7 @@ Testing is accomplished by executing a simple loop program consiting of a single
 ##### *RAM.h with simple JMP loop.*
 
 
-RST vector wired to start execution to 0x0200 at power-up.  
+RST vector wired to start execution to 0x0200 at power-up.
 
 ```
 0x00, 0x00,    // NMI vector
@@ -55,7 +55,7 @@ Notes about the emulation (taken from the oscilloscope screen capture below):
 * the W65C02 is operating at 272KHz
 * the duty cycle of CLK0 is 61% (not symmetrical)
 * the SYNC signal appears tied to the falling edge of CLK0
-* the number of clock pulses per SYNC matches the documented number of cycles of the JMP instruction. 
+* the number of clock pulses per SYNC matches the documented number of cycles of the JMP instruction.
 
 <br/>
 
